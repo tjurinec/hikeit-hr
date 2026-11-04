@@ -24,6 +24,9 @@ function hikeit_telefoni(): array {
 }
 
 function hikeit_cijena( $c ): string {
+	if ( (float) $c == 0 ) {
+		return 'Besplatno';
+	}
 	return number_format( (float) $c, floor( (float) $c ) == (float) $c ? 0 : 2, ',', '.' ) . ' €';
 }
 
@@ -113,7 +116,7 @@ add_shortcode( 'hikeit_izlet_podaci', function () {
 	$cij = hikeit_meta( $id, 'cijena' );
 	$o   = '<aside class="hk-podaci">';
 	if ( $cij !== '' ) {
-		$o .= '<div class="hk-podaci__cijena">' . esc_html( hikeit_cijena( $cij ) ) . '<small> po osobi</small></div>';
+		$o .= '<div class="hk-podaci__cijena">' . esc_html( hikeit_cijena( $cij ) ) . ( (float) $cij == 0 ? '' : '<small> po osobi</small>' ) . '</div>';
 	}
 	$o .= hikeit_znacka_tezine( $id ) . '<dl>';
 	foreach ( array_filter( $redovi ) as $k => $v ) {
