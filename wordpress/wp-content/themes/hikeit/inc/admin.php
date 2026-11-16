@@ -91,3 +91,16 @@ add_filter( 'wp_handle_upload', function ( $u ) {
 	$ed->save( $u['file'] );
 	return $u;
 } );
+
+/** Kad suradnik pošalje nešto na pregled, javi na info@hikeit.hr. */
+add_action( 'transition_post_status', function ( $novo, $staro, $p ) {
+	if ( 'pending' !== $novo || 'pending' === $staro || ! in_array( $p->post_type, array( 'post', 'izlet', 'vodic', 'galerija' ), true ) ) {
+		return;
+	}
+	$autor = get_userdata( $p->post_author );
+	wp_mail(
+		'info@hikeit.hr',
+		'Čeka odobrenje: ' . wp_strip_all_tags( $p->post_title ),
+		( $autor ? $autor->display_name : 'Netko' ) . " je poslao na pregled (" . get_post_type_object( $p->post_type )->labels->singular_name . "):\n\n" . wp_strip_all_tags( $p->post_title ) . "\n\nPregled i objava: " . admin_url( 'post.php?post=' . $p->ID . '&action=edit' ) . "\n"
+	);
+}, 10, 3 );

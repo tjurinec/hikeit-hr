@@ -112,9 +112,18 @@ function hk_ip_kljuc(): string {
 	return 'hk_pokusaji_' . md5( $_SERVER['REMOTE_ADDR'] ?? '' );
 }
 
+/** Korisnik koji smije bez 2FA: samo oznaka `hk_bez_2fa` I bez prava objave (urednici i admini ne mogu zaobići 2FA). */
+function hk_bez_2fa( $u ): bool {
+	return $u instanceof WP_User && $u->exists() && get_user_meta( $u->ID, 'hk_bez_2fa', true ) && ! user_can( $u, 'publish_pages' ) && ! user_can( $u, 'publish_posts' );
+}
+
 function hk_prijava(): void {
 	if ( is_user_logged_in() && current_user_can( 'publish_pages' ) && get_user_meta( get_current_user_id(), 'hk_totp_tajna', true ) ) {
 		wp_safe_redirect( home_url( '/upravljanje/' ) );
+		exit;
+	}
+	if ( is_user_logged_in() && hk_bez_2fa( wp_get_current_user() ) ) {
+		wp_safe_redirect( admin_url() );
 		exit;
 	}
 	$greska = '';
@@ -133,9 +142,16 @@ function hk_prijava(): void {
 		} elseif ( $zeton === '' ) {
 			// 1. korak: korisničko ime i lozinka
 			$u = wp_authenticate( sanitize_user( wp_unslash( $_POST['korisnik'] ?? '' ) ), wp_unslash( $_POST['lozinka'] ?? '' ) );
-			if ( is_wp_error( $u ) || ! user_can( $u, 'publish_pages' ) ) {
+			if ( is_wp_error( $u ) || ! ( user_can( $u, 'publish_pages' ) || hk_bez_2fa( $u ) ) ) {
 				set_transient( hk_ip_kljuc(), (int) get_transient( hk_ip_kljuc() ) + 1, 900 );
 				$greska = 'Pogrešno korisničko ime ili lozinka.';
+			} elseif ( hk_bez_2fa( $u ) ) {
+				// Suradnici bez prava objave: samo lozinka, u wp-admin; sve što napišu čeka odobrenje.
+				wp_set_auth_cookie( $u->ID, ! empty( $_POST['zapamti'] ) );
+				wp_set_current_user( $u->ID );
+				do_action( 'wp_login', $u->user_login, $u );
+				wp_safe_redirect( admin_url() );
+				exit;
 			} else {
 				$zeton  = bin2hex( random_bytes( 16 ) );
 				$stanje = array( 'uid' => $u->ID, 'zapamti' => ! empty( $_POST['zapamti'] ), 'pokusaji' => 0 );
