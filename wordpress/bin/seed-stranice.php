@@ -134,7 +134,7 @@ $razvoj .= hk_sekcija( hk_p( 'ZA KOGA RADIMO', 'hk-oznaka', 'center' ) . hk_h( '
 	hk_kartica( 'Turističke agencije', 'Izleti, galerije, upiti i, kad dođe vrijeme, online plaćanje. Izradili smo stranicu za turističku agenciju.' ),
 ) ) );
 $razvoj .= hk_sekcija( hk_p( 'USLUGE', 'hk-oznaka', 'center' ) . hk_h( 'Što radimo', 2, 'center' ) . hk_stupci( array(
-	hk_kartica_usluge( 'Web stranice', 'WordPress stranica koju možete sami uređivati, prilagođena mobitelu i tražilicama.', 'od 590 €', '/usluge/web-stranice/' ),
+	hk_kartica_usluge( 'Web stranice', 'WordPress stranica koju možete sami uređivati, prilagođena mobitelu i tražilicama.', 'od 300 €', '/usluge/web-stranice/' ),
 	hk_kartica_usluge( 'Aplikacije po mjeri', 'Interni alati, integracije i web aplikacije prema vašim procesima.', 'po dogovoru', '/usluge/aplikacije-po-mjeri/' ),
 	hk_kartica_usluge( 'Održavanje', 'Ažuriranja, sigurnosne kopije i manje izmjene, da stranica ostane brza i sigurna.', 'od 30 € mjesečno', '/usluge/odrzavanje/' ),
 ) ) . hk_p( 'Cijene su orijentacijske. Točnu ponudu dobit ćete nakon kratkog razgovora, prije početka rada.', 'hk-biljeska', 'center' ), '', 'usluge' );
@@ -198,21 +198,21 @@ $usluge_stranice = array(
 		hk_sekcija( hk_p( 'USLUGE', 'hk-oznaka', 'center' ) . hk_h( 'Što radimo', 1, 'center' )
 			. hk_p( 'Tri stvari koje radimo najčešće. Za sve je prvi korak kratki razgovor, bez obveze.', '', 'center' )
 			. hk_stupci( array(
-				hk_kartica_usluge( 'Web stranice', 'WordPress stranica koju možete sami uređivati, prilagođena mobitelu i tražilicama.', 'od 590 €', '/usluge/web-stranice/' ),
+				hk_kartica_usluge( 'Web stranice', 'WordPress stranica koju možete sami uređivati, prilagođena mobitelu i tražilicama.', 'od 300 €', '/usluge/web-stranice/' ),
 				hk_kartica_usluge( 'Aplikacije po mjeri', 'Interni alati, integracije i web aplikacije prema vašim procesima.', 'po dogovoru', '/usluge/aplikacije-po-mjeri/' ),
 				hk_kartica_usluge( 'Održavanje', 'Ažuriranja, sigurnosne kopije i manje izmjene, da stranica ostane brza i sigurna.', 'od 30 € mjesečno', '/usluge/odrzavanje/' ),
 			) ) . hk_p( 'Cijene su orijentacijske. Točnu ponudu dobit ćete nakon kratkog razgovora, prije početka rada.', '', 'center' )
 			. hk_gumbi( array( array( 'Pošaljite upit', '/kontakt/' ) ) ) ),
 	),
 	'usluge/web-stranice' => array(
-		'Izrada web stranica (WordPress)', 'Izrada web stranica na WordPressu, Zagreb | od 590 € | hikeIT',
-		'Izrada web stranice na WordPressu za male obrte, udruge i turističke agencije u Zagrebu i šire. Stranica koju možete sami uređivati, od 590 €.',
+		'Izrada web stranica (WordPress)', 'Izrada web stranica na WordPressu, Zagreb | od 300 € | hikeIT',
+		'Izrada web stranice na WordPressu za male obrte, udruge i turističke agencije u Zagrebu i šire. Stranica koju možete sami uređivati, od 300 €.',
 		hk_sekcija( hk_p( 'USLUGE', 'hk-oznaka', 'center' ) . hk_h( 'Izrada web stranica (WordPress)', 1, 'center' )
 			. hk_p( 'Stranica koja izgleda dobro na mobitelu, brzo se učitava i koju možete sami uređivati — bez posebnog plaćanja svake sitnice.', '', 'center' )
 			. hk_h( 'Što dobivate', 2, 'center' )
 			. hk_lista( array( 'Stranicu na WordPressu prilagođenu mobitelu, tabletu i računalu', 'Osnovnu SEO optimizaciju (naslovi, opisi, brzina, karta stranice)', 'Kontakt formu koja šalje upite na vašu e-poštu', 'Upute za uređivanje i kratku edukaciju, da sami mijenjate sadržaj', 'Po želji: blog, galerije, kalendar događanja ili izleta' ) )
 			. hk_h( 'Cijena', 2, 'center' )
-			. hk_p( 'Jednostavna stranica (do 5 podstranica) <strong>od 590 €</strong>. Stranica s dodacima (blog, galerije, najave događanja, upiti) <strong>od 1.200 €</strong>. Točnu cijenu dobit ćete u ponudi prije početka rada.', '', 'center' )
+			. hk_p( 'Osnovna stranica (do 3 podstranice, tekstove i slike dostavljate vi) <strong>od 300 €</strong>. Jednostavna stranica (do 5 podstranica) <strong>od 590 €</strong>. Stranica s dodacima (blog, galerije, najave događanja, upiti) <strong>od 800 €</strong>. Točnu cijenu dobit ćete u ponudi prije početka rada.', '', 'center' )
 			. hk_p( 'Primjere pogledajte među <a href="/reference/">referencama</a>.', '', 'center' )
 			. hk_gumbi( array( array( 'Pošaljite upit', '/kontakt/' ) ) ) ),
 	),
