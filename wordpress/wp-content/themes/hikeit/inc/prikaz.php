@@ -235,7 +235,12 @@ add_shortcode( 'hikeit_podnozje', function () {
 		$o .= '<li><a href="' . esc_url( str_starts_with( $u, 'http' ) ? $u : home_url( $u ) ) . '">' . esc_html( $n ) . '</a></li>';
 	}
 	$o .= '</ul></nav><div><strong>Kontakt</strong>' . do_shortcode( '[hikeit_postavke]' ) . '</div></div>';
-	$o .= '<p class="hk-podnozje__kraj">hikeIT, obrt za usluge, vl. Tomislav Jurinec · Rakitje, Rakitska cesta 116 · OIB 34480527423 · MB obrta 99389959<br>© ' . gmdate( 'Y' ) . ' hikeIT · Sva prava pridržana.</p>';
+	$police = HIKEIT_DEV ? '' : implode( '<br>', array(
+		'<strong>Jamčevina (osiguranje od insolventnosti):</strong> Croatia osiguranje, polica 298625000408, 17. 11. 2026. – 17. 11. 2027.',
+		'<strong>Osiguranje profesionalne odgovornosti:</strong> Croatia osiguranje, polica 078620141301, 12. 11. 2026. – 12. 11. 2027.',
+		'<strong>Osiguranje od nezgode turista i izletnika:</strong> Generali, polica P41N-1027200994, 14. 11. 2026. – 14. 11. 2027.',
+	) ) . '<br><br>';
+	$o .= '<p class="hk-podnozje__kraj">' . $police . 'hikeIT, obrt za usluge, vl. Tomislav Jurinec · Rakitje, Rakitska cesta 116 · OIB 34480527423 · MB obrta 99389959<br>© ' . gmdate( 'Y' ) . ' hikeIT · Sva prava pridržana.</p>';
 	return $o;
 } );
 
