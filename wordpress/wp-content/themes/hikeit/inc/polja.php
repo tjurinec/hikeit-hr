@@ -75,7 +75,6 @@ add_action( 'acf/init', function () {
 				$p( 'email', 'E-mail', array( 'type' => 'email' ) ),
 				$p( 'email_razvoj', 'E-mail za hikeit.dev (ako je drukčiji)', array( 'type' => 'email' ) ),
 				$p( 'telefoni', 'Telefoni (jedan po retku: Oznaka | broj)', array( 'type' => 'textarea', 'rows' => 3 ) ),
-				$p( 'maticni_broj', 'Matični broj obrta (za naziv datoteke cjenika)' ),
 				$p( 'lokacija', 'Lokacija' ),
 				$p( 'lokacija_napomena', 'Napomena uz lokaciju' ),
 				$p( 'radno_vrijeme', 'Radno vrijeme', array( 'type' => 'textarea', 'rows' => 3 ) ),

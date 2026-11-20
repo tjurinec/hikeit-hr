@@ -9,6 +9,7 @@
  */
 
 const HK_CJENIK_URL = '/cjenik-usluga.csv';
+const HK_MATICNI_BROJ = '99389959'; // MB obrta, isti kao u podnožju
 
 /** Bazna cijena izleta; ako još nije zabilježena, uzima trenutnu cijenu. */
 function hikeit_bazna_cijena( int $id ): string {
@@ -63,12 +64,11 @@ function hikeit_cjenik_osvjezi(): string {
 	wp_mkdir_p( $dir );
 
 	$stanje = get_option( 'hk_cjenik', array() );
-	if ( empty( $stanje['hash'] ) || md5( $csv ) !== $stanje['hash'] || ! is_file( $dir . $stanje['datoteka'] ) ) {
-		$mb     = preg_replace( '/\W/', '', hikeit_postavka( 'maticni_broj' ) ) ?: 'MATICNI_BROJ_NIJE_UNESEN';
+	if ( empty( $stanje['hash'] ) || md5( HK_MATICNI_BROJ . $csv ) !== $stanje['hash'] || ! is_file( $dir . $stanje['datoteka'] ) ) {
 		$broj   = (int) ( $stanje['broj'] ?? 0 ) + 1;
-		$naziv  = "{$mb}_ZA_SVA_PRODAJNA_MJESTA_USLUGE_{$broj}_" . wp_date( 'Ymd_Hi' ) . '.csv';
+		$naziv  = HK_MATICNI_BROJ . "_ZA_SVA_PRODAJNA_MJESTA_USLUGE_{$broj}_" . wp_date( 'Ymd_Hi' ) . '.csv';
 		file_put_contents( $dir . $naziv, $csv );
-		$stanje = array( 'hash' => md5( $csv ), 'broj' => $broj, 'datoteka' => $naziv );
+		$stanje = array( 'hash' => md5( HK_MATICNI_BROJ . $csv ), 'broj' => $broj, 'datoteka' => $naziv );
 		update_option( 'hk_cjenik', $stanje, false );
 		foreach ( glob( $dir . '*.csv' ) as $f ) {
 			if ( basename( $f ) !== $naziv && filemtime( $f ) < time() - 15 * DAY_IN_SECONDS ) {
