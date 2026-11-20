@@ -45,7 +45,7 @@ function hikeit_kartica_izleta( int $id ): string {
 	$o  = '<article class="hk-kartica"><a class="hk-kartica__slika" href="' . esc_url( get_permalink( $id ) ) . '">' . ( $sl ?: '<span class="hk-kartica__prazno"></span>' ) . '</a>';
 	$o .= '<div class="hk-kartica__tijelo"><div class="hk-kartica__red">' . hikeit_znacka_tezine( $id );
 	if ( $cij !== '' ) {
-		$o .= '<strong class="hk-cijena">' . esc_html( hikeit_cijena( $cij ) ) . '</strong>';
+		$o .= '<strong class="hk-cijena">' . esc_html( hikeit_cijena( $cij ) ) . '</strong>' . hikeit_bazna_html( $id );
 	}
 	$o .= '</div><h3><a href="' . esc_url( get_permalink( $id ) ) . '">' . esc_html( get_the_title( $id ) ) . '</a></h3>';
 	$o .= '<p>' . esc_html( get_the_excerpt( $id ) ) . '</p><p class="hk-kartica__meta">';
@@ -116,7 +116,7 @@ add_shortcode( 'hikeit_izlet_podaci', function () {
 	$cij = hikeit_meta( $id, 'cijena' );
 	$o   = '<aside class="hk-podaci">';
 	if ( $cij !== '' ) {
-		$o .= '<div class="hk-podaci__cijena">' . esc_html( hikeit_cijena( $cij ) ) . ( (float) $cij == 0 ? '' : '<small> po osobi</small>' ) . '</div>';
+		$o .= '<div class="hk-podaci__cijena">' . esc_html( hikeit_cijena( $cij ) ) . ( (float) $cij == 0 ? '' : '<small> po osobi</small>' ) . hikeit_bazna_html( $id ) . '</div>';
 	}
 	$o .= hikeit_znacka_tezine( $id ) . '<dl>';
 	foreach ( array_filter( $redovi ) as $k => $v ) {

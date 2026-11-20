@@ -52,6 +52,7 @@ Text Domain: hikeit
 .hk-kartica__tijelo p { margin: .4rem 0; font-size: .95rem; }
 .hk-kartica__meta { color: var(--wp--preset--color--contrast-2); font-size: .85rem !important; }
 .hk-kartica__red { display: flex; justify-content: space-between; align-items: center; }
+.hk-bazna { display: block; font-size: .8rem; font-weight: 400; color: var(--wp--preset--color--contrast-2); }
 .hk-cijena { color: var(--wp--preset--color--accent); }
 .hk-vodic__spec { color: var(--wp--preset--color--accent); font-weight: 600; }
 .hk-prazno { text-align: center; color: var(--wp--preset--color--contrast-2); padding: 2rem 0; }

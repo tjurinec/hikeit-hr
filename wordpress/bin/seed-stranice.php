@@ -134,9 +134,9 @@ $razvoj .= hk_sekcija( hk_p( 'ZA KOGA RADIMO', 'hk-oznaka', 'center' ) . hk_h( '
 	hk_kartica( 'Turističke agencije', 'Izleti, galerije, upiti i, kad dođe vrijeme, online plaćanje. Izradili smo stranicu za turističku agenciju.' ),
 ) ) );
 $razvoj .= hk_sekcija( hk_p( 'USLUGE', 'hk-oznaka', 'center' ) . hk_h( 'Što radimo', 2, 'center' ) . hk_stupci( array(
-	hk_kartica_usluge( 'Web stranice', 'WordPress stranica koju možete sami uređivati, prilagođena mobitelu i tražilicama.', 'od 300 €', '/usluge/web-stranice/' ),
+	hk_kartica_usluge( 'Web stranice', 'WordPress stranica koju možete sami uređivati, prilagođena mobitelu i tražilicama.', 'od 300 do 800 € (bazna cijena: od 300 do 800 €)', '/usluge/web-stranice/' ),
 	hk_kartica_usluge( 'Aplikacije po mjeri', 'Interni alati, integracije i web aplikacije prema vašim procesima.', 'po dogovoru', '/usluge/aplikacije-po-mjeri/' ),
-	hk_kartica_usluge( 'Održavanje', 'Ažuriranja, sigurnosne kopije i manje izmjene, da stranica ostane brza i sigurna.', 'od 30 € mjesečno', '/usluge/odrzavanje/' ),
+	hk_kartica_usluge( 'Održavanje', 'Ažuriranja, sigurnosne kopije i manje izmjene, da stranica ostane brza i sigurna.', 'od 30 € mjesečno (bazna cijena: 30 €)', '/usluge/odrzavanje/' ),
 ) ) . hk_p( 'Cijene su orijentacijske. Točnu ponudu dobit ćete nakon kratkog razgovora, prije početka rada.', 'hk-biljeska', 'center' ), '', 'usluge' );
 $razvoj .= hk_sekcija( hk_p( 'KAKO RADIMO', 'hk-oznaka', 'center' ) . hk_h( 'Od upita do pokretanja', 2, 'center' ) . hk_stupci( array(
 	hk_kartica( '1. Razgovor', 'Kratko pojasnite što trebate i što želite postići. Bez obveze.' ),
@@ -198,9 +198,9 @@ $usluge_stranice = array(
 		hk_sekcija( hk_p( 'USLUGE', 'hk-oznaka', 'center' ) . hk_h( 'Što radimo', 1, 'center' )
 			. hk_p( 'Tri stvari koje radimo najčešće. Za sve je prvi korak kratki razgovor, bez obveze.', '', 'center' )
 			. hk_stupci( array(
-				hk_kartica_usluge( 'Web stranice', 'WordPress stranica koju možete sami uređivati, prilagođena mobitelu i tražilicama.', 'od 300 €', '/usluge/web-stranice/' ),
+				hk_kartica_usluge( 'Web stranice', 'WordPress stranica koju možete sami uređivati, prilagođena mobitelu i tražilicama.', 'od 300 do 800 € (bazna cijena: od 300 do 800 €)', '/usluge/web-stranice/' ),
 				hk_kartica_usluge( 'Aplikacije po mjeri', 'Interni alati, integracije i web aplikacije prema vašim procesima.', 'po dogovoru', '/usluge/aplikacije-po-mjeri/' ),
-				hk_kartica_usluge( 'Održavanje', 'Ažuriranja, sigurnosne kopije i manje izmjene, da stranica ostane brza i sigurna.', 'od 30 € mjesečno', '/usluge/odrzavanje/' ),
+				hk_kartica_usluge( 'Održavanje', 'Ažuriranja, sigurnosne kopije i manje izmjene, da stranica ostane brza i sigurna.', 'od 30 € mjesečno (bazna cijena: 30 €)', '/usluge/odrzavanje/' ),
 			) ) . hk_p( 'Cijene su orijentacijske. Točnu ponudu dobit ćete nakon kratkog razgovora, prije početka rada.', '', 'center' )
 			. hk_gumbi( array( array( 'Pošaljite upit', '/kontakt/' ) ) ) ),
 	),
@@ -212,7 +212,8 @@ $usluge_stranice = array(
 			. hk_h( 'Što dobivate', 2, 'center' )
 			. hk_lista( array( 'Stranicu na WordPressu prilagođenu mobitelu, tabletu i računalu', 'Osnovnu SEO optimizaciju (naslovi, opisi, brzina, karta stranice)', 'Kontakt formu koja šalje upite na vašu e-poštu', 'Upute za uređivanje i kratku edukaciju, da sami mijenjate sadržaj', 'Po želji: blog, galerije, kalendar događanja ili izleta' ) )
 			. hk_h( 'Cijena', 2, 'center' )
-			. hk_p( 'Osnovna stranica (do 3 podstranice, tekstove i slike dostavljate vi) <strong>od 300 €</strong>. Jednostavna stranica (do 5 podstranica) <strong>od 590 €</strong>. Stranica s dodacima (blog, galerije, najave događanja, upiti) <strong>od 800 €</strong>. Točnu cijenu dobit ćete u ponudi prije početka rada.', '', 'center' )
+			. hk_lista( array( '<strong>Stranica s dodacima od 800 €</strong> (bazna cijena: 800 €): blog, galerije, najave događanja, upiti', '<strong>Jednostavna stranica od 590 €</strong> (bazna cijena: 590 €), do 5 podstranica: najčešći izbor', '<strong>Osnovna stranica od 300 €</strong> (bazna cijena: 300 €), do 3 podstranice, tekstove i slike dostavljate vi' ) )
+			. hk_p( 'Točnu cijenu dobit ćete u ponudi prije početka rada.', '', 'center' )
 			. hk_p( 'Primjere pogledajte među <a href="/reference/">referencama</a>.', '', 'center' )
 			. hk_gumbi( array( array( 'Pošaljite upit', '/kontakt/' ) ) ) ),
 	),
@@ -235,7 +236,7 @@ $usluge_stranice = array(
 			. hk_h( 'Što je uključeno', 2, 'center' )
 			. hk_lista( array( 'Redovita ažuriranja WordPressa, teme i dodataka', 'Sigurnosne kopije i provjera da se mogu vratiti', 'Nadzor dostupnosti i sigurnosti', 'Manje izmjene sadržaja po dogovoru' ) )
 			. hk_h( 'Cijena', 2, 'center' )
-			. hk_p( 'Od <strong>30 € mjesečno</strong>, ovisno o veličini stranice i opsegu izmjena.', '', 'center' )
+			. hk_p( 'Od <strong>30 € mjesečno</strong> (bazna cijena: 30 € mjesečno), ovisno o veličini stranice i opsegu izmjena.', '', 'center' )
 			. hk_gumbi( array( array( 'Pošaljite upit', '/kontakt/' ) ) ) ),
 	),
 );
