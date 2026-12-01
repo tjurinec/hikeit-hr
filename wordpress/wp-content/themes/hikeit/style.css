@@ -295,3 +295,10 @@ html[data-mode="dark"] body.hk-agencija .wp-block-navigation__responsive-contain
 
 .hk-vodic__kv { margin: 1rem 0 0; padding-left: 1.2rem; font-size: .95rem; }
 .hk-vodic__kv li { margin-bottom: .25rem; }
+
+/* Vodiči na izletu: okrugle fotografije */
+.hk-podaci__vodic > strong { display: block; margin-bottom: .5rem; }
+.hk-vodic-red { display: flex; align-items: center; gap: .75rem; margin-top: .6rem; }
+.hk-vodic-red small { display: block; color: var(--wp--preset--color--contrast-2); font-size: .8rem; line-height: 1.3; }
+.hk-avatar { width: 3rem; height: 3rem; border-radius: 50%; object-fit: cover; flex: none; }
+.hk-avatar--inicijal { display: inline-flex; align-items: center; justify-content: center; background: var(--wp--preset--color--accent); color: #fff; font-weight: 700; }

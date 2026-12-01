@@ -25,9 +25,15 @@ function hikeit_telefoni(): array {
 
 function hikeit_cijena( $c ): string {
 	if ( (float) $c == 0 ) {
-		return 'Besplatno';
+		return 'Promo izlet (besplatno)';
 	}
 	return number_format( (float) $c, floor( (float) $c ) == (float) $c ? 0 : 2, ',', '.' ) . ' €';
+}
+
+/** Izlet je već održan: datum polaska je u prošlosti (dan polaska se još računa kao nadolazeći). */
+function hikeit_odrzan( int $id ): bool {
+	$d = hikeit_meta( $id, 'sljedeci_polazak' );
+	return $d && strtotime( $d ) < strtotime( wp_date( 'Y-m-d' ) );
 }
 
 function hikeit_znacka_tezine( int $id ): string {
@@ -50,6 +56,7 @@ function hikeit_kartica_izleta( int $id ): string {
 	$o .= '</div><h3><a href="' . esc_url( get_permalink( $id ) ) . '">' . esc_html( get_the_title( $id ) ) . '</a></h3>';
 	$o .= '<p>' . esc_html( get_the_excerpt( $id ) ) . '</p><p class="hk-kartica__meta">';
 	$meta = array_filter( array(
+		hikeit_odrzan( $id ) ? 'Održano ' . wp_date( 'j. n. Y.', strtotime( hikeit_meta( $id, 'sljedeci_polazak' ) ) ) : '',
 		$lok,
 		$traj ? $traj . ( $traj === 1 ? ' dan' : ' dana' ) : '',
 		$max ? 'do ' . $max . ' osoba' : '',
@@ -111,7 +118,7 @@ add_shortcode( 'hikeit_izlet_podaci', function () {
 		'Najviše osoba'   => hikeit_meta( $id, 'max_sudionika' ),
 		'Lokacija'        => hikeit_meta( $id, 'lokacija' ),
 		'Polazište'       => hikeit_meta( $id, 'polaziste' ),
-		'Sljedeći polazak' => ( $d = hikeit_meta( $id, 'sljedeci_polazak' ) ) ? wp_date( 'j. n. Y.', strtotime( $d ) ) : '',
+		( hikeit_odrzan( $id ) ? 'Održano' : 'Sljedeći polazak' ) => ( $d = hikeit_meta( $id, 'sljedeci_polazak' ) ) ? wp_date( 'j. n. Y.', strtotime( $d ) ) : '',
 	);
 	$cij = hikeit_meta( $id, 'cijena' );
 	$o   = '<aside class="hk-podaci">';
@@ -122,16 +129,38 @@ add_shortcode( 'hikeit_izlet_podaci', function () {
 	foreach ( array_filter( $redovi ) as $k => $v ) {
 		$o .= '<dt>' . esc_html( $k ) . '</dt><dd>' . esc_html( $v ) . '</dd>';
 	}
-	$o .= '</dl><a class="hk-gumb" href="' . esc_url( add_query_arg( 'rezervacija', rawurlencode( get_the_title( $id ) ), home_url( '/kontakt/' ) ) ) . '">Pošaljite upit za rezervaciju</a>';
-	if ( $vodic = (int) hikeit_meta( $id, 'vodic' ) ) {
-		$o .= '<div class="hk-podaci__vodic"><strong>Vaš vodič</strong><br>' . esc_html( get_the_title( $vodic ) );
-		if ( $s = hikeit_meta( $vodic, 'specijalizacija' ) ) {
-			$o .= '<br><small>' . esc_html( $s ) . '</small>';
+	$o .= '</dl><a class="hk-gumb" href="' . esc_url( add_query_arg( 'rezervacija', rawurlencode( get_the_title( $id ) ), home_url( '/kontakt/' ) ) ) . '">' . ( hikeit_odrzan( $id ) ? 'Zanima vas sličan izlet? Javite nam se' : 'Pošaljite upit za rezervaciju' ) . '</a>';
+	if ( $vodici = hikeit_vodici_izleta( $id ) ) {
+		$o .= '<div class="hk-podaci__vodic"><strong>' . ( count( $vodici ) > 1 ? 'Vaši vodiči' : 'Vaš vodič' ) . '</strong>';
+		foreach ( $vodici as $v ) {
+			$av = $v['id'] ? (int) get_post_meta( $v['id'], 'avatar', true ) : 0;
+			$sl = $av ? wp_get_attachment_image( $av, 'thumbnail', false, array( 'class' => 'hk-avatar', 'alt' => '' ) ) : ( $v['id'] ? get_the_post_thumbnail( $v['id'], 'thumbnail', array( 'class' => 'hk-avatar', 'alt' => '' ) ) : '' );
+			$o .= '<div class="hk-vodic-red">' . ( $sl ?: '<span class="hk-avatar hk-avatar--inicijal" aria-hidden="true">' . esc_html( mb_substr( $v['ime'], 0, 1 ) ) . '</span>' )
+				. '<span>' . esc_html( $v['ime'] ) . ( $v['spec'] ? '<small>' . esc_html( $v['spec'] ) . '</small>' : '' ) . '</span></div>';
 		}
 		$o .= '</div>';
 	}
 	return $o . '</aside>';
 } );
+
+/** Vodiči izleta: meta `vodici` (JSON; broj = ID vodiča, tekst = upisano ime), uz rezervu na staro polje `vodic`. [['ime'=>…, 'spec'=>…], …] */
+function hikeit_vodici_izleta( int $id ): array {
+	$stavke = json_decode( (string) get_post_meta( $id, 'vodici', true ), true );
+	if ( ! is_array( $stavke ) ) {
+		$stavke = ( $v = (int) get_post_meta( $id, 'vodic', true ) ) ? array( $v ) : array();
+	}
+	$izlaz = array();
+	foreach ( $stavke as $s ) {
+		if ( is_int( $s ) || ctype_digit( (string) $s ) ) {
+			if ( 'vodic' === get_post_type( (int) $s ) ) {
+				$izlaz[] = array( 'ime' => get_the_title( (int) $s ), 'spec' => (string) get_post_meta( (int) $s, 'specijalizacija', true ), 'id' => (int) $s );
+			}
+		} elseif ( '' !== trim( (string) $s ) ) {
+			$izlaz[] = array( 'ime' => (string) $s, 'spec' => '', 'id' => 0 );
+		}
+	}
+	return $izlaz;
+}
 
 /** Tim na stranici "O nama". */
 add_shortcode( 'hikeit_vodici', function () {
@@ -229,7 +258,7 @@ add_shortcode( 'hikeit_podnozje', function () {
 		? array( '/usluge/' => 'Usluge', '/reference/' => 'Reference', '/o-meni/' => 'Tko smo', '/kontakt/' => 'Kontakt', '/cjenik-usluga.csv' => 'Cjenik usluga' )
 		: array( '/izleti/' => 'Izleti', '/galerija/' => 'Galerija', '/blog/' => 'Blog', '/o-nama/' => 'O nama', '/kontakt/' => 'Kontakt', '/cjenik-usluga.csv' => 'Cjenik usluga' );
 	$o = '<div class="hk-podnozje"><div><strong class="hk-podnozje__marka">' . ( HIKEIT_DEV ? 'hikeit.dev' : 'hikeIT.hr' ) . '</strong>';
-	$o .= '<p>' . ( HIKEIT_DEV ? 'Web stranice i programska rješenja po mjeri.' : 'Planinski i turistički izleti po mjeri — sigurno, odgovorno i nezaboravno.' ) . '</p></div>';
+	$o .= '<p>' . ( HIKEIT_DEV ? 'Web stranice i programska rješenja po mjeri.' : 'Planinski i turistički izleti po mjeri: sigurno, odgovorno i nezaboravno.' ) . '</p></div>';
 	$o .= '<nav><strong>Navigacija</strong><ul>';
 	foreach ( $veze as $u => $n ) {
 		$o .= '<li><a href="' . esc_url( str_starts_with( $u, 'http' ) ? $u : home_url( $u ) ) . '">' . esc_html( $n ) . '</a></li>';
@@ -474,3 +503,12 @@ add_shortcode( 'hikeit_izlet_staza', function () {
 	}
 	return $o . '</section>';
 } );
+
+/** Za formu u upravljanju: [['id'=>ID ili 0, 'ime'=>…], …]. */
+function hikeit_vodici_za_formu( int $id ): array {
+	$stavke = json_decode( (string) get_post_meta( $id, 'vodici', true ), true );
+	if ( ! is_array( $stavke ) ) {
+		$stavke = ( $v = (int) get_post_meta( $id, 'vodic', true ) ) ? array( $v ) : array();
+	}
+	return array_map( fn( $s ) => ( is_int( $s ) || ctype_digit( (string) $s ) ) ? array( 'id' => (int) $s, 'ime' => get_the_title( (int) $s ) ) : array( 'id' => 0, 'ime' => (string) $s ), $stavke );
+}

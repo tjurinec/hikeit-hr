@@ -104,3 +104,39 @@ add_action( 'transition_post_status', function ( $novo, $staro, $p ) {
 		( $autor ? $autor->display_name : 'Netko' ) . " je poslao na pregled (" . get_post_type_object( $p->post_type )->labels->singular_name . "):\n\n" . wp_strip_all_tags( $p->post_title ) . "\n\nPregled i objava: " . admin_url( 'post.php?post=' . $p->ID . '&action=edit' ) . "\n"
 	);
 }, 10, 3 );
+
+/** Vodič (suradnik) smije uređivati samo vlastiti profil: vodič čiji je autor on sam. Ostalo ostaje kako je bilo. */
+add_filter( 'map_meta_cap', function ( $caps, $cap, $uid, $args ) {
+	if ( 'edit_post' === $cap && ! empty( $args[0] ) ) {
+		$p = get_post( (int) $args[0] );
+		if ( $p && 'vodic' === $p->post_type && (int) $p->post_author === (int) $uid && $uid ) {
+			return array( 'edit_posts' );
+		}
+	}
+	return $caps;
+}, 10, 4 );
+
+/** Suradnik ne može objavljivati, pa bi spremanje već objavljenog profila vratilo u "na pregledu": zadrži objavljeno. */
+add_filter( 'wp_insert_post_data', function ( $d, $in ) {
+	if ( 'vodic' === $d['post_type'] && ! empty( $in['ID'] ) && 'publish' === get_post_field( 'post_status', $in['ID'] ) && 'pending' === $d['post_status'] && (int) $d['post_author'] === get_current_user_id() ) {
+		$d['post_status'] = 'publish';
+	}
+	return $d;
+}, 10, 2 );
+
+/** Nova naslovna slika vodiča zamjenjuje i okrugli isječak (ručno postavljeni `avatar`). */
+add_action( 'updated_post_meta', function ( $mid, $id, $k ) {
+	if ( '_thumbnail_id' === $k && 'vodic' === get_post_type( $id ) ) {
+		delete_post_meta( $id, 'avatar' );
+	}
+}, 10, 3 );
+
+/** Suradnici (vodiči) ne ulaze u wp-admin: rade samo u /upravljanje/, koje vide i administratori. */
+add_action( 'admin_init', function () {
+	if ( wp_doing_ajax() || wp_doing_cron() || current_user_can( 'publish_pages' ) ) {
+		return;
+	}
+	wp_safe_redirect( home_url( function_exists( 'hk_moj_vodic' ) && hk_moj_vodic() ? '/upravljanje/' : '/' ) );
+	exit;
+} );
+add_filter( 'show_admin_bar', fn( $p ) => current_user_can( 'publish_pages' ) && $p );

@@ -26,7 +26,7 @@ function hikeit_bazna_cijena( int $id ): string {
 /** Oznaka uz cijenu na stranici: "Bazna cijena: X". */
 function hikeit_bazna_html( int $id ): string {
 	$b = hikeit_bazna_cijena( $id );
-	return '' === $b ? '' : '<small class="hk-bazna">Bazna cijena: ' . esc_html( hikeit_cijena( $b ) ) . '</small>';
+	return ( '' === $b || (float) $b == 0 ) ? '' : '<small class="hk-bazna">Bazna cijena: ' . esc_html( hikeit_cijena( $b ) ) . '</small>';
 }
 
 /** Usluge razvoja (hikeit.dev): [naziv, cijena, bazna]. Bazna = cijena pri prvom objavljivanju; "po dogovoru" ne ulazi. */
@@ -55,7 +55,7 @@ function hikeit_cjenik_osvjezi(): string {
 	$redovi = array();
 	foreach ( get_posts( array( 'post_type' => 'izlet', 'post_status' => 'publish', 'numberposts' => -1, 'orderby' => 'title', 'order' => 'ASC' ) ) as $p ) {
 		$c = get_post_meta( $p->ID, 'cijena', true );
-		if ( '' !== $c ) {
+		if ( '' !== $c && (float) $c > 0 ) { // promo (besplatni) izleti nisu u cjeniku
 			$redovi[] = array( html_entity_decode( get_the_title( $p ), ENT_QUOTES, 'UTF-8' ), $c, hikeit_bazna_cijena( $p->ID ) );
 		}
 	}

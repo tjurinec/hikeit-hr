@@ -45,7 +45,7 @@ $home .= hk_sekcija(
 	) ) );
 $home .= hk_naslovnica( $staza,
 	hk_h( 'Spremni za avanturu?', 2, 'center' )
-	. hk_p( 'Kontaktirajte nas i osmislit ćemo vaš savršeni izlet — prilagođen vama, vašem tempu i vašim željama.', '', 'center' )
+	. hk_p( 'Kontaktirajte nas i osmislit ćemo vaš savršeni izlet, prilagođen vama, vašem tempu i vašim željama.', '', 'center' )
 	. hk_gumbi( array( array( 'Kontaktirajte nas', '/kontakt/' ) ) )
 	. hk_p( 'Online rezervacije stižu uskoro. Za sada nas kontaktirajte e-poštom ili telefonom.', '', 'center' ), 50, 65 );
 hk_postavi_sadrzaj( 'pocetna', $home, $sili( 'pocetna' ) );
@@ -54,7 +54,7 @@ hk_postavi_sadrzaj( 'pocetna', $home, $sili( 'pocetna' ) );
 $onama_slika = $foto( 'onama', 'Planinar na grebenu' );
 $onama  = hk_naslovnica( $staza,
 	hk_p( 'NAŠA PRIČA', 'hk-oznaka', 'center' ) . hk_h( 'O nama', 1, 'center' )
-	. hk_p( 'hikeIT.hr je nastao iz jednostavne ideje — dijeliti ljubav prema prirodi, kulturi i pustolovini s ljudima koji žele nešto više od prosječnog godišnjeg odmora.', '', 'center' ), 45, 65 );
+	. hk_p( 'hikeIT.hr je nastao iz jednostavne ideje: dijeliti ljubav prema prirodi, kulturi i pustolovini s ljudima koji žele u dobrom društvu uživati u aktivnom odmoru.', '', 'center' ), 45, 65 );
 $onama .= hk_sekcija( hk_stupci( array(
 	hk_h( 'Kako je sve počelo', 2 )
 	. hk_p( 'Sve je počelo od ljubavi prema planinama i moru i uvjerenja da Hrvatska i okolica nude više nego što se vidi s glavnih cesta. Tomislav je godinama vodio planinare po Velebitu i Alpama.' )
@@ -64,9 +64,9 @@ $onama .= hk_sekcija( hk_stupci( array(
 ) ) );
 $onama .= hk_naslovnica( $foto( 'm06', 'Stjenoviti tornjevi uz stazu' ), '', 24, 15 );
 $onama .= hk_sekcija( hk_h( 'Naše vrijednosti', 2, 'center' ) . hk_stupci( array(
-	hk_kartica( 'Autentičnost', 'Skrivene staze, lokalna hrana, prave priče — bez turističkih klišeja i masovnih grupnih izleta.' ),
+	hk_kartica( 'Autentičnost', 'Skrivene staze, lokalna hrana, prave priče, bez turističkih klišeja i masovnih grupnih izleta.' ),
 	hk_kartica( 'Strast', 'Volimo ono što radimo. I to se osjeti. Svaki izlet planiramo kao da ga organiziramo za sebe.' ),
-	hk_kartica( 'Profesionalnost', 'Certifikati, iskustvo i oprema — sve da bi vaša sigurnost i ugoda bile na prvom mjestu.' ),
+	hk_kartica( 'Profesionalnost', 'Certifikati, iskustvo i oprema: sve da bi vaša sigurnost i ugoda bile na prvom mjestu.' ),
 ) ) );
 $onama .= hk_naslovnica( $foto( 'm09', 'Tirkizno planinsko jezero' ), '', 24, 15 );
 $onama .= hk_sekcija( hk_p( 'UPOZNAJTE NAS', 'hk-oznaka', 'center' ) . hk_h( 'Naš tim', 2, 'center' ) . hk_shortcode( '[hikeit_vodici]' ) );
