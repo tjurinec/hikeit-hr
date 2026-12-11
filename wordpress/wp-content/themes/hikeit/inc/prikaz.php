@@ -30,10 +30,18 @@ function hikeit_cijena( $c ): string {
 	return number_format( (float) $c, floor( (float) $c ) == (float) $c ? 0 : 2, ',', '.' ) . ' €';
 }
 
-/** Izlet je već održan: datum polaska je u prošlosti (dan polaska se još računa kao nadolazeći). */
+/** Datumi polaska (prvi i drugi), poredani. */
+function hikeit_polasci( int $id ): array {
+	$d = array_filter( array( hikeit_meta( $id, 'sljedeci_polazak' ), hikeit_meta( $id, 'drugi_polazak' ) ) );
+	$d = array_map( 'strtotime', $d );
+	sort( $d );
+	return $d;
+}
+
+/** Izlet je već održan: svi polasci su u prošlosti (dan polaska se još računa kao nadolazeći). */
 function hikeit_odrzan( int $id ): bool {
-	$d = hikeit_meta( $id, 'sljedeci_polazak' );
-	return $d && strtotime( $d ) < strtotime( wp_date( 'Y-m-d' ) );
+	$d = hikeit_polasci( $id );
+	return $d && end( $d ) < strtotime( wp_date( 'Y-m-d' ) );
 }
 
 function hikeit_znacka_tezine( int $id ): string {
@@ -56,7 +64,7 @@ function hikeit_kartica_izleta( int $id ): string {
 	$o .= '</div><h3><a href="' . esc_url( get_permalink( $id ) ) . '">' . esc_html( get_the_title( $id ) ) . '</a></h3>';
 	$o .= '<p>' . esc_html( get_the_excerpt( $id ) ) . '</p><p class="hk-kartica__meta">';
 	$meta = array_filter( array(
-		hikeit_odrzan( $id ) ? 'Održano ' . wp_date( 'j. n. Y.', strtotime( hikeit_meta( $id, 'sljedeci_polazak' ) ) ) : '',
+		hikeit_odrzan( $id ) ? 'Održano ' . wp_date( 'j. n. Y.', max( hikeit_polasci( $id ) ) ) : '',
 		$lok,
 		$traj ? $traj . ( $traj === 1 ? ' dan' : ' dana' ) : '',
 		$max ? 'do ' . $max . ' osoba' : '',
@@ -113,12 +121,15 @@ add_shortcode( 'hikeit_izlet_podaci', function () {
 	if ( ! $id ) {
 		return '';
 	}
-	$redovi = array(
+	// Prošli polasci se skrivaju; za održan izlet ostaje zadnji datum.
+	$svi     = hikeit_polasci( $id );
+	$polasci = hikeit_odrzan( $id ) ? array_slice( $svi, -1 ) : array_filter( $svi, fn( $t ) => $t >= strtotime( wp_date( 'Y-m-d' ) ) );
+	$redovi  = array(
 		'Trajanje'        => ( $n = (int) hikeit_meta( $id, 'trajanje_dana' ) ) ? $n . ( $n === 1 ? ' dan' : ' dana' ) : '',
 		'Najviše osoba'   => hikeit_meta( $id, 'max_sudionika' ),
 		'Lokacija'        => hikeit_meta( $id, 'lokacija' ),
 		'Polazište'       => hikeit_meta( $id, 'polaziste' ),
-		( hikeit_odrzan( $id ) ? 'Održano' : 'Sljedeći polazak' ) => ( $d = hikeit_meta( $id, 'sljedeci_polazak' ) ) ? wp_date( 'j. n. Y.', strtotime( $d ) ) : '',
+		( hikeit_odrzan( $id ) ? 'Održano' : ( count( $polasci ) > 1 ? 'Polasci' : 'Sljedeći polazak' ) ) => implode( ', ', array_map( fn( $t ) => wp_date( 'j. n. Y.', $t ), $polasci ) ),
 	);
 	$cij = hikeit_meta( $id, 'cijena' );
 	$o   = '<aside class="hk-podaci">';

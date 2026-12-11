@@ -55,6 +55,7 @@ function hk_html( string $naslov, string $tijelo, bool $izbornik = false ): void
 	);
 	if ( current_user_can( 'manage_options' ) || hk_moj_vodic() ) {
 		$stavke['planovi/'] = 'Planovi';
+		$stavke['kalkulator/'] = 'Kalkulator';
 	}
 	if ( $moj = hk_moj_vodic() ) {
 		$stavke["vodici/$moj/"] = 'Moj profil';
@@ -155,6 +156,8 @@ function hk_upravljanje_vodic( int $moj, string $dio ): void {
 		hk_kontakt();
 	} elseif ( 'planovi' === $d[0] ) {
 		hk_planovi( $d[1] ?? '' );
+	} elseif ( 'kalkulator' === $d[0] ) {
+		hk_kalkulator();
 	} else {
 		wp_safe_redirect( home_url( '/upravljanje/' ) );
 	}
@@ -306,6 +309,7 @@ function hk_tipovi(): array {
 			array( 'lokacija', 'Lokacija', 'text' ),
 			array( 'polaziste', 'Polazište', 'text' ),
 			array( 'sljedeci_polazak', 'Sljedeći polazak', 'date' ),
+			array( 'drugi_polazak', 'Drugi polazak', 'date' ),
 			array( 'vodici', 'Vodiči', 'vodici' ),
 			array( 'istaknut', 'Istaknut na naslovnici', 'check' ),
 		) ),
@@ -364,6 +368,8 @@ function hk_upravljanje( string $dio ): void {
 		hk_pregled_izleta( (int) ( $d[1] ?? 0 ) );
 	} elseif ( 'planovi' === $d[0] ) {
 		hk_planovi( $d[1] ?? '' );
+	} elseif ( 'kalkulator' === $d[0] ) {
+		hk_kalkulator();
 	} else {
 		status_header( 404 );
 		hk_html( 'Nije pronađeno', '<h1>Stranica ne postoji</h1><p><a href="' . esc_url( home_url( '/upravljanje/' ) ) . '">Natrag na pregled</a></p>', true );

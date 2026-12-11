@@ -31,6 +31,7 @@ add_action( 'acf/init', function () {
 			$tekst( 'lokacija', 'Lokacija' ),
 			$tekst( 'polaziste', 'Polazište' ),
 			$tekst( 'sljedeci_polazak', 'Sljedeći polazak', array( 'type' => 'date_picker', 'display_format' => 'd.m.Y.', 'return_format' => 'Y-m-d' ) ),
+			$tekst( 'drugi_polazak', 'Drugi polazak', array( 'type' => 'date_picker', 'display_format' => 'd.m.Y.', 'return_format' => 'Y-m-d' ) ),
 			$tekst( 'vodic', 'Vodič', array( 'type' => 'post_object', 'post_type' => array( 'vodic' ), 'return_format' => 'id', 'allow_null' => 1 ) ),
 			$tekst( 'istaknut', 'Istaknut na naslovnici', array( 'type' => 'true_false', 'ui' => 1 ) ),
 		),
