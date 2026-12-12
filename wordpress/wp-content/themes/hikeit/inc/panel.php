@@ -812,7 +812,7 @@ function hk_tablica_upita( int $limit = 0, int $str = 1 ): string {
 	foreach ( $poruke as $m ) {
 		$nov = ! get_post_meta( $m->id(), '_hk_procitano', true );
 		$o  .= '<tr' . ( $nov ? ' class="neproc"' : '' ) . '><td><a href="' . esc_url( home_url( '/upravljanje/upiti/' . $m->id() . '/' ) ) . '">' . esc_html( $m->from_name ?: $m->from_email ) . '</a><div class="mala">' . esc_html( $m->from_email ) . '</div></td>'
-			. '<td>' . esc_html( $m->subject ) . '</td><td>' . esc_html( get_the_title( (int) get_post_meta( $m->id(), '_hk_izlet', true ) ) ) . '</td><td>' . esc_html( get_the_date( 'j. n. Y. H:i', $m->id() ) ) . '</td></tr>';
+			. '<td>' . esc_html( $m->subject ) . '</td><td>' . esc_html( ( $iz = (int) get_post_meta( $m->id(), '_hk_izlet', true ) ) ? get_the_title( $iz ) : '—' ) . '</td><td>' . esc_html( get_the_date( 'j. n. Y. H:i', $m->id() ) ) . '</td></tr>';
 	}
 	return $o . '</table>';
 }
