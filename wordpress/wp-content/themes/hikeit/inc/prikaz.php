@@ -141,6 +141,13 @@ add_shortcode( 'hikeit_izlet_podaci', function () {
 		$o .= '<dt>' . esc_html( $k ) . '</dt><dd>' . esc_html( $v ) . '</dd>';
 	}
 	$o .= '</dl><a class="hk-gumb" href="' . esc_url( add_query_arg( 'rezervacija', rawurlencode( get_the_title( $id ) ), home_url( '/kontakt/' ) ) ) . '">' . ( hikeit_odrzan( $id ) ? 'Zanima vas sličan izlet? Javite nam se' : 'Pošaljite upit za rezervaciju' ) . '</a>';
+	if ( ! hikeit_odrzan( $id ) ) { // predugovorni dio: plaćanje i otkaz, uz poveznice na uvjete
+		$dana = (int) hikeit_meta( $id, 'trajanje_dana' );
+		$o   .= '<p class="hk-uvjeti"><small><strong>Plaćanje:</strong> ' . ( $dana >= 3 ? 'akontacija 30 % pri rezervaciji, ostatak 7 dana prije polaska' : 'u cijelosti pri rezervaciji' )
+			. '. Djeca do 12 godina 70 % cijene (osim na sniženim izletima). Otkaz: ' . ( $dana >= 2 ? 'od 10 % (30+ dana prije) do 100 % (0–7 dana prije)' : '10 % više od 72 sata prije, 100 % unutar 72 sata' ) . '. '
+			. '<a href="' . esc_url( home_url( '/opci-uvjeti-putovanja/' ) ) . '">Opći uvjeti</a> · <a href="' . esc_url( home_url( '/predugovorne-informacije/' ) ) . '">Predugovorne informacije</a> · '
+			. '<a href="' . esc_url( home_url( '/putno-osiguranje/' ) ) . '">Putno osiguranje</a> · <a href="' . esc_url( home_url( '/izjava-sudionika/' ) ) . '">Izjava sudionika</a></small></p>';
+	}
 	if ( $vodici = hikeit_vodici_izleta( $id ) ) {
 		$o .= '<div class="hk-podaci__vodic"><strong>' . ( count( $vodici ) > 1 ? 'Vaši vodiči' : 'Vaš vodič' ) . '</strong>';
 		foreach ( $vodici as $v ) {
@@ -267,7 +274,8 @@ add_shortcode( 'hikeit_postavke', function () {
 add_shortcode( 'hikeit_podnozje', function () {
 	$veze = HIKEIT_DEV
 		? array( '/usluge/' => 'Usluge', '/reference/' => 'Reference', '/o-meni/' => 'Tko smo', '/kontakt/' => 'Kontakt', '/cjenik-usluga.csv' => 'Cjenik usluga' )
-		: array( '/izleti/' => 'Izleti', '/galerija/' => 'Galerija', '/blog/' => 'Blog', '/o-nama/' => 'O nama', '/kontakt/' => 'Kontakt', '/cjenik-usluga.csv' => 'Cjenik usluga' );
+		: array( '/izleti/' => 'Izleti', '/galerija/' => 'Galerija', '/blog/' => 'Blog', '/o-nama/' => 'O nama', '/kontakt/' => 'Kontakt', '/cjenik-usluga.csv' => 'Cjenik usluga',
+			'/osnovne-informacije/' => 'Osnovne informacije', '/opci-uvjeti-putovanja/' => 'Uvjeti putovanja', '/predugovorne-informacije/' => 'Predugovorne informacije', '/putno-osiguranje/' => 'Putno osiguranje', '/izjava-sudionika/' => 'Izjava sudionika' );
 	$o = '<div class="hk-podnozje"><div><strong class="hk-podnozje__marka">' . ( HIKEIT_DEV ? 'hikeit.dev' : 'hikeIT.hr' ) . '</strong>';
 	$o .= '<p>' . ( HIKEIT_DEV ? 'Web stranice i programska rješenja po mjeri.' : 'Planinski i turistički izleti po mjeri: sigurno, odgovorno i nezaboravno.' ) . '</p></div>';
 	$o .= '<nav><strong>Navigacija</strong><ul>';

@@ -80,12 +80,12 @@ function hikeit_cjenik_osvjezi(): string {
 }
 
 // Prvo objavljivanje bilježi baznu cijenu; svaka promjena izleta osvježava cjenik.
-add_action( 'wp_after_insert_post', function ( $post ) {
+add_action( 'wp_after_insert_post', function ( $id, $post ) {
 	if ( 'izlet' === $post->post_type ) {
-		hikeit_bazna_cijena( $post->ID );
+		hikeit_bazna_cijena( $id );
 		hikeit_cjenik_osvjezi();
 	}
-} );
+}, 10, 2 );
 add_action( 'transition_post_status', function ( $novi, $stari, $post ) {
 	if ( 'izlet' === $post->post_type && $novi !== $stari ) {
 		hikeit_cjenik_osvjezi();
