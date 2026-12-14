@@ -51,5 +51,9 @@ for naslov, dio in zip(dijelovi[::2], dijelovi[1::2]):
     if n == '5': hr, en = (re.sub(r'\[[^\]]+\]', '________', x) for x in (hr, en))
     izlaz[slug] = {'title': nh, 'content': '<!-- wp:html -->\n<p><a href="#en">English version ↓</a></p><section lang="hr">' + pretvori(hr)
         + '</section><section lang="en" id="en"><h2>' + html.escape(ne) + '</h2>' + pretvori(en) + '</section>\n<!-- /wp:html -->'}
+L = lambda j, a, b: '<p><a href="/wp-content/themes/hikeit/assets/dokumenti/izjava-sudionika-%s.pdf">%s</a> · <a href="/wp-content/themes/hikeit/assets/dokumenti/izjava-sudionika-%s.docx">%s</a></p>' % (j, a, j, b)
+c = izlaz['izjava-sudionika']['content']
+c = c.replace('<section lang="hr">', '<section lang="hr">' + L('hr', 'Preuzmi PDF', 'Preuzmi Word')).replace('</h2>', '</h2>' + L('en', 'Download PDF', 'Download Word'), 1)
+izlaz['izjava-sudionika']['content'] = c
 json.dump(izlaz, open('uvjeti-stranice.json', 'w'), ensure_ascii=False)
 print({k: len(v['content']) for k, v in izlaz.items()})
