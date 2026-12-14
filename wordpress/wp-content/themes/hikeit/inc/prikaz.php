@@ -274,15 +274,23 @@ add_shortcode( 'hikeit_postavke', function () {
 add_shortcode( 'hikeit_podnozje', function () {
 	$veze = HIKEIT_DEV
 		? array( '/usluge/' => 'Usluge', '/reference/' => 'Reference', '/o-meni/' => 'Tko smo', '/kontakt/' => 'Kontakt', '/cjenik-usluga.csv' => 'Cjenik usluga' )
-		: array( '/izleti/' => 'Izleti', '/galerija/' => 'Galerija', '/blog/' => 'Blog', '/o-nama/' => 'O nama', '/kontakt/' => 'Kontakt', '/cjenik-usluga.csv' => 'Cjenik usluga',
-			'/osnovne-informacije/' => 'Osnovne informacije', '/opci-uvjeti-putovanja/' => 'Uvjeti putovanja', '/predugovorne-informacije/' => 'Predugovorne informacije', '/putno-osiguranje/' => 'Putno osiguranje', '/izjava-sudionika/' => 'Izjava sudionika' );
+		: array( '/izleti/' => 'Izleti', '/galerija/' => 'Galerija', '/blog/' => 'Blog', '/o-nama/' => 'O nama', '/kontakt/' => 'Kontakt', '/cjenik-usluga.csv' => 'Cjenik usluga' );
+	$putnici = HIKEIT_DEV ? array() : array( '/osnovne-informacije/' => 'Osnovne informacije', '/opci-uvjeti-putovanja/' => 'Uvjeti putovanja', '/predugovorne-informacije/' => 'Predugovorne informacije', '/putno-osiguranje/' => 'Putno osiguranje', '/izjava-sudionika/' => 'Izjava sudionika' );
 	$o = '<div class="hk-podnozje"><div><strong class="hk-podnozje__marka">' . ( HIKEIT_DEV ? 'hikeit.dev' : 'hikeIT.hr' ) . '</strong>';
 	$o .= '<p>' . ( HIKEIT_DEV ? 'Web stranice i programska rješenja po mjeri.' : 'Planinski i turistički izleti po mjeri: sigurno, odgovorno i nezaboravno.' ) . '</p></div>';
 	$o .= '<nav><strong>Navigacija</strong><ul>';
 	foreach ( $veze as $u => $n ) {
 		$o .= '<li><a href="' . esc_url( str_starts_with( $u, 'http' ) ? $u : home_url( $u ) ) . '">' . esc_html( $n ) . '</a></li>';
 	}
-	$o .= '</ul></nav><div><strong>Kontakt</strong>' . do_shortcode( '[hikeit_postavke]' ) . '</div></div>';
+	$o .= '</ul></nav>';
+	if ( $putnici ) {
+		$o .= '<nav><strong>Za putnike</strong><ul>';
+		foreach ( $putnici as $u => $n ) {
+			$o .= '<li><a href="' . esc_url( home_url( $u ) ) . '">' . esc_html( $n ) . '</a></li>';
+		}
+		$o .= '</ul></nav>';
+	}
+	$o .= '<div><strong>Kontakt</strong>' . do_shortcode( '[hikeit_postavke]' ) . '</div></div>';
 	$police = HIKEIT_DEV ? '' : implode( '<br>', array(
 		'<strong>Jamčevina (osiguranje od insolventnosti):</strong> Croatia osiguranje, polica 298625000408, 17. 11. 2026. – 17. 11. 2027.',
 		'<strong>Osiguranje profesionalne odgovornosti:</strong> Croatia osiguranje, polica 078620141301, 12. 11. 2026. – 12. 11. 2027.',

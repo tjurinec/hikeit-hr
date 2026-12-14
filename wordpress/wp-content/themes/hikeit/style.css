@@ -18,7 +18,8 @@ Text Domain: hikeit
 .hikeit-footer { background: var(--wp--preset--color--base); color: var(--wp--preset--color--contrast); border-top: 1px solid var(--wp--preset--color--base-2); }
 .hikeit-footer a { color: var(--wp--preset--color--contrast); }
 .hikeit-footer a:hover { color: var(--wp--preset--color--accent); }
-.hk-podnozje { display: grid; gap: 2rem; grid-template-columns: 2fr 1fr 1.5fr; }
+.hk-podnozje { display: grid; gap: 2rem; grid-template-columns: 2fr 1fr 1fr 1.5fr; }
+.hk-podnozje:not(:has(nav + nav)) { grid-template-columns: 2fr 1fr 1.5fr; }
 .hk-podnozje ul { list-style: none; padding: 0; margin: .5rem 0 0; display: grid; gap: .4rem; }
 .hk-podnozje p, .hk-podnozje small, .hikeit-footer .hk-kontakt small { color: var(--wp--preset--color--contrast-2); }
 .hk-podnozje__marka { font-family: var(--wp--preset--font-family--display); font-size: 1.25rem; }
